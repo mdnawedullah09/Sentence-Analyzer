@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentence Analyzer</title>
+</head>
+<body>
+  <h2>Sentence Analyzer</h2>
+  <label>Enter a sentence:</label><br>
+  <input type="text" id="sentence" size="60"><br><br>
+
+  <label>Word to replace:</label><br>
+  <input type="text" id="oldWord"><br><br>
+  
+  <label>Replace with:</label><br>
+  <input type="text" id="newWord"><br><br>
+
+  <label>Substring to check:</label><br>
+  <input type="text" id="substring"><br><br>
+
+  <button onclick="analyzeSentence()">Analyze</button>
+
+  <div id="results"></div>
+
+  <script>
+    function analyzeSentence() 
+    {
+
+      let sentence = document.getElementById('sentence').value;
+      let oldWord = document.getElementById('oldWord').value;
+      let newWord = document.getElementById('newWord').value;
+      let substring = document.getElementById('substring').value;
+
+      let words = sentence.trim().split(" ");
+      let wordCount = words.length;
+
+      let replacedSentence = sentence.replace(oldWord, newWord);
+
+      let hasSubstring = sentence.includes(substring);
+      
+      document.getElementById('results').innerHTML =
+        "<p>Original sentence: <b>" + sentence + "</b></p>" +
+        "<p>Word count: <b>" + wordCount + "</b></p>" +
+        "<p>After replacing '<b>" + oldWord + "</b>' with '<b>" + newWord + "</b>':<br>" +
+        "<b>" + replacedSentence + "</b></p>" +
+        "<p>Substring '<b>" + substring + "</b>' present? <b>" + (hasSubstring ? "Yes" : "No") + "</b></p>";
+
+    
+    }
+  </script>
+</body>
+</html>
